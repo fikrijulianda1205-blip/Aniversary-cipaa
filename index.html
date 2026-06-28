@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Anniversary! ❤️</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ffe4e1, #ffb6c1, #fad0c4);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            color: #4a4a4a;
+        }
+
+        @keyframes gradientBG {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(255, 71, 87, 0.2);
+            text-align: center;
+            max-width: 420px;
+            width: 90%;
+            z-index: 10;
+            transition: all 0.5s ease;
+            position: relative;
+        }
+
+        .photo-container {
+            width: 180px;
+            height: 180px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 5px solid #ff6b81;
+            box-shadow: 0 8px 20px rgba(255, 107, 129, 0.4);
+            animation: pulse 2s infinite alternate;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+
+            100% {
+                transform: scale(1.04);
+            }
+        }
+
+        .photo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            color: #ff4757;
+            margin-bottom: 15px;
+        }
+
+        .typing-text {
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            min-height: 50px;
+        }
+
+        /* Area Kuis Interaktif */
+        .quiz-container {
+            display: none;
+            margin-top: 15px;
+            margin-bottom: 15px;
+        }
+
+        .quiz-title {
+            font-weight: bold;
+            color: #ff4757;
+            margin-bottom: 15px;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            position: relative;
+            min-height: 50px;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #ff6b81, #ff4757);
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 5px 15px rgba(255, 107, 129, 0.4);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Tombol 'Nggak' yang bisa kabur */
+        #btn-no {
+            background: #636e72;
+            position: relative;
+            transition: all 0.1s ease;
+        }
+
+        .secret-letter {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: all 1s ease;
+            font-style: italic;
+            color: #636e72;
+            background: #fff0f2;
+            padding: 0;
+            border-radius: 10px;
+            margin-top: 15px;
+            font-size: 0.95rem;
+        }
+
+        .secret-letter.show {
+            max-height: 250px;
+            opacity: 1;
+            padding: 15px;
+            border-left: 4px solid #ff6b81;
+        }
+
+        /* Efek partikel hati */
+        .heart {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-10vh) rotate(0deg);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(110vh) translateX(100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(110vh) scale(0);
+                opacity: 0;
+            }
+
+            50% {
+                opacity: 0.6;
+            }
+
+            100% {
+                transform: translateY(-10vh) translateX(50px) scale(1.2);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <audio id="bg-music" src="love.mp3" loop></audio>
+
+    <div class="card">
+        <div class="photo-container">
+            <img id="couple-photo" src="foto1.jpeg" alt="Foto Kita">
+        </div>
+
+        <h1 id="main-title">Happy Anniversary! ❤️</h1>
+        <p class="typing-text" id="typing"></p>
+
+        <button class="btn" id="start-btn" onclick="mulaiInteraksi()">Klik di Sini! 💖</button>
+
+        <div class="quiz-container" id="quiz-box">
+            <p class="quiz-title">Sebelum buka suratnya, jawab jujur ya: Kamu sayang aku nggak? 🥺</p>
+            <div class="btn-group">
+                <button class="btn" id="btn-yes" onclick="pilihSayang()">Sayang Banget! 🥰</button>
+                <button class="btn" id="btn-no" onmouseover="kabur()" onclick="kabur()">Nggak 😜</button>
+            </div>
+        </div>
+
+        <div class="secret-letter" id="secret">
+            "Yeay! Aku juga sayang banget sama kamu! ❤️ Terima kasih sudah berjalan sejauh ini bersamaku. Semoga kita
+            bisa terus melewati hari-hari bahagia bersama untuk selamanya. Happy Anniversary! ✨"
+        </div>
+    </div>
+
+    <script>
+        const teksUcapan = "Ada pesan singkat dari aku buat kamu nih. Tapi sebelum kamu baca pesan lengkapnya...";
+        let indeks = 0;
+
+        function ketikTeks() {
+            if (indeks < teksUcapan.length) {
+                document.getElementById("typing").innerHTML += teksUcapan.charAt(indeks);
+                indeks++;
+                setTimeout(ketikTeks, 50);
+            }
+        }
+
+        window.onload = function () {
+            ketikTeks();
+            buatHatiMelayang();
+        };
+
+        function buatHatiMelayang() {
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerText = ['❤️', '💖', '✨', '🌸'][Math.floor(Math.random() * 4)];
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.fontSize = Math.random() * 15 + 10 + 'px';
+                heart.style.animation = `floatUp ${Math.random() * 4 + 6}s linear forwards`;
+                document.body.appendChild(heart);
+                setTimeout(() => { heart.remove(); }, 10000);
+            }, 800);
+        }
+
+        // Tahap 1: Klik tombol pertama untuk memunculkan kuis dan musik
+        function mulaiInteraksi() {
+            const musik = document.getElementById('bg-music');
+            musik.play().catch(err => console.log("Musik diblokir browser: ", err));
+
+            document.getElementById('start-btn').style.display = 'none';
+            document.getElementById('quiz-box').style.display = 'block';
+        }
+
+        // Fitur Interaktif: Tombol "Nggak" akan kabur/pindah posisi saat didekati kursor/disentuh
+        function kabur() {
+            const btnNo = document.getElementById('btn-no');
+
+            // Mengacak posisi tombol di dalam area layar tertentu agar tidak keluar jendela
+            const x = Math.random() * (window.innerWidth - 100) - (window.innerWidth / 2 - 50);
+            const y = Math.random() * (window.innerHeight - 100) - (window.innerHeight / 2 - 50);
+
+            // Batasi perpindahan agar tetap asyik dimainkan
+            btnNo.style.position = 'absolute';
+            btnNo.style.left = Math.random() * 120 - 60 + 'px';
+            btnNo.style.top = Math.random() * 120 - 60 + 'px';
+        }
+
+        // Tahap 2: Ketika tombol "Sayang Banget!" diklik
+        function pilihSayang() {
+            // Sembunyikan kuis
+            document.getElementById('quiz-box').style.display = 'none';
+
+            // Tampilkan surat rahasia
+            document.getElementById('secret').classList.add('show');
+            document.getElementById('typing').innerHTML = "Cieee yang sayang... 🤭👇";
+
+            // Efek Hujan Hati Besar-besaran sebagai selebrasi
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.classList.add('heart');
+                    heart.innerText = '❤️';
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.top = '-5vh';
+                    heart.style.fontSize = Math.random() * 25 + 15 + 'px';
+                    heart.style.animation = `fall ${Math.random() * 2 + 2}s linear forwards`;
+
+                    document.body.appendChild(heart);
+                    setTimeout(() => { heart.remove(); }, 4000);
+                }, i * 60);
+            }
+        }
+    </script>
+</body>
+
+</html>
